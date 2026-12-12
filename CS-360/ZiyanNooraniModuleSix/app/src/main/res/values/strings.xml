@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Light Sensor Reader</string>
+    <string name="title">Ambient Light Sensor</string>
+    <string name="label_current">Current reading</string>
+    <string name="label_level">Light level</string>
+    <string name="waiting_for_data">Waiting for sensor data…</string>
+    <string name="no_sensor">This device has no light sensor. Try an emulator with sensors enabled.</string>
+    <string name="sensor_info">Sensor: %1$s\nVendor: %2$s\nMax range: %3$.0f lx</string>
+    <string name="lux_value">%1$.1f lx</string>
+    <string name="update_count">Value changes received: %1$d</string>
+    <string name="test_hint">To test: open the emulator\'s Extended Controls (…), go to Virtual sensors, then Additional sensors, and move the Light slider. Values also print to Logcat under the tag LightSensorApp.</string>
+
+    <string name="level_dark">Dark</string>
+    <string name="level_dim">Dim (night light or dark room)</string>
+    <string name="level_indoor">Normal indoor lighting</string>
+    <string name="level_bright">Bright (overcast daylight)</string>
+    <string name="level_sunlight">Direct sunlight</string>
+</resources>
