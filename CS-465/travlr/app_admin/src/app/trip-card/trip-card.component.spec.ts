@@ -4,21 +4,31 @@ import { of } from 'rxjs';
 
 import { TripCardComponent } from './trip-card.component';
 import { TripDataService } from '../services/trip-data.service';
+import { AuthenticationService } from '../services/authentication.service';
 import { trips } from '../data/trips';
 
 describe('TripCardComponent', () => {
   let component: TripCardComponent;
   let fixture: ComponentFixture<TripCardComponent>;
   let tripService: jasmine.SpyObj<TripDataService>;
+  let authService: jasmine.SpyObj<AuthenticationService>;
   const mockTrip: any = trips[0]; // Gale Reef
 
   beforeEach(async () => {
     tripService = jasmine.createSpyObj('TripDataService', ['deleteTrip']);
     tripService.deleteTrip.and.returnValue(of(mockTrip));
 
+    // Mock login state: logged in unless a test says otherwise
+    authService = jasmine.createSpyObj('AuthenticationService', ['isLoggedIn']);
+    authService.isLoggedIn.and.returnValue(true);
+
     await TestBed.configureTestingModule({
       imports: [TripCardComponent],
-      providers: [provideRouter([]), { provide: TripDataService, useValue: tripService }]
+      providers: [
+        provideRouter([]),
+        { provide: TripDataService, useValue: tripService },
+        { provide: AuthenticationService, useValue: authService }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(TripCardComponent);
@@ -37,6 +47,19 @@ describe('TripCardComponent', () => {
     expect(el.textContent).toContain('Emerald Bay, 3 stars');
     expect(el.textContent).toContain('$799.00');
     expect(el.querySelector('img')?.getAttribute('src')).toBe('assets/images/reef1.jpg');
+  });
+
+  it('shows Edit Trip and Delete buttons when logged in', () => {
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('Edit Trip');
+    expect(text).toContain('Delete');
+  });
+
+  it('hides Edit Trip and Delete buttons when logged out', () => {
+    authService.isLoggedIn.and.returnValue(false);
+    fixture.componentRef.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('button').length).toBe(0);
   });
 
   it('editTrip() stashes the trip code and routes to edit-trip', () => {

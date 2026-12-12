@@ -1,6 +1,7 @@
 <!-- <pre>{{ trips | json }}</pre> -->
 <div class="d-flex align-items-center justify-content-between mt-3">
-  <button (click)="addTrip()" class="btn btn-info">Add Trip</button>
+  <button *ngIf="isLoggedIn()" (click)="addTrip()" class="btn btn-info">Add Trip</button>
+  <span *ngIf="!isLoggedIn()"></span>
   <span class="text-muted small">{{ message }}</span>
 </div>
 <div class="row">

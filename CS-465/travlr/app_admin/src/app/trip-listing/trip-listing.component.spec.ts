@@ -4,21 +4,27 @@ import { of, throwError } from 'rxjs';
 
 import { TripListingComponent } from './trip-listing.component';
 import { TripDataService } from '../services/trip-data.service';
+import { AuthenticationService } from '../services/authentication.service';
 import { trips } from '../data/trips';
 
 describe('TripListingComponent', () => {
   let component: TripListingComponent;
   let fixture: ComponentFixture<TripListingComponent>;
   let tripService: jasmine.SpyObj<TripDataService>;
+  let authService: jasmine.SpyObj<AuthenticationService>;
 
   beforeEach(async () => {
     // Mock service: returns the local trips.ts data instead of calling the API
     tripService = jasmine.createSpyObj('TripDataService', ['getTrips', 'deleteTrip']);
     tripService.getTrips.and.returnValue(of(trips as any));
 
+    // Mock login state: logged in unless a test says otherwise
+    authService = jasmine.createSpyObj('AuthenticationService', ['isLoggedIn']);
+    authService.isLoggedIn.and.returnValue(true);
+
     await TestBed.configureTestingModule({
       imports: [TripListingComponent],
-      providers: [provideRouter([])]
+      providers: [provideRouter([]), { provide: AuthenticationService, useValue: authService }]
     })
     // the component lists TripDataService in its own providers, so override it there
     .overrideComponent(TripListingComponent, {
@@ -64,6 +70,14 @@ describe('TripListingComponent', () => {
     spyOn(router, 'navigate');
     fixture.nativeElement.querySelector('button.btn-info').click();
     expect(router.navigate).toHaveBeenCalledWith(['add-trip']);
+  });
+
+  it('hides the Add Trip button when logged out', () => {
+    authService.isLoggedIn.and.returnValue(false);
+    fixture.componentRef.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLElement[];
+    expect(buttons.some(b => b.textContent?.includes('Add Trip'))).toBeFalse();
   });
 
   it('reloads the list after a card reports a delete', () => {
