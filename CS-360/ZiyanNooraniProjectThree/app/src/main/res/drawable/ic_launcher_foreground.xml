@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: a white storage box with an amber low-stock badge.
+     Everything sits inside the 66dp safe zone so no launcher mask crops it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Box lid -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,38h52v10h-52z" />
+    <!-- Box body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,50h44v30a2,2 0,0 1,-2 2h-40a2,2 0,0 1,-2 -2z" />
+    <!-- Label slot on the box -->
+    <path
+        android:fillColor="#00796B"
+        android:pathData="M46,56h16v5h-16z" />
+    <!-- Amber badge with an exclamation mark -->
+    <path
+        android:fillColor="#FFB300"
+        android:pathData="M66,36a10,10 0,1 0,20 0a10,10 0,1 0,-20 0z" />
+    <path
+        android:fillColor="#004D40"
+        android:pathData="M75,30h2v8h-2zM75,40h2v2h-2z" />
+</vector>

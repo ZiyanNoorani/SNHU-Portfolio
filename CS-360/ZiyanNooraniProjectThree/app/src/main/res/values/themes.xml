@@ -1,0 +1,9 @@
+<resources>
+    <!-- Base theme. Screens supply their own MaterialToolbar, so the default action bar is off. -->
+    <style name="Theme.StockKeeper" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_teal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/brand_teal_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_teal_container</item>
+    </style>
+</resources>

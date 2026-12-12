@@ -1,0 +1,9 @@
+<resources>
+    <!-- Dark mode: lighter teal keeps contrast readable on dark backgrounds. -->
+    <style name="Theme.StockKeeper" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_teal_light</item>
+        <item name="colorOnPrimary">@color/brand_on_teal_container</item>
+        <item name="colorPrimaryContainer">@color/brand_teal</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+    </style>
+</resources>
